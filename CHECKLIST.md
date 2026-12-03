@@ -57,7 +57,8 @@ P1 → P2 → P3 → P4 + P5 → P6 → P7 → P8 → P10–P12 → P9 (po teśc
   - Po błędzie wyszukiwania bot planuje rozłączenie tylko, gdy sesja nie ma bieżącego utworu ani kolejki.
 - [x] `connect()`: ustawiać `voiceChannel` i `textChannelId` dopiero po sprawdzeniu uprawnień
   - Zrealizowane wcześniej w `6cda6f1`: kanał głosowy i kanał ogłoszeń są walidowane przed zapisaniem stanu sesji.
-- [ ] Walidować ID playlisty Spotify (`^[A-Za-z0-9]{22}$`) i kodować je w URL
+- [x] Walidować ID playlisty Spotify (`^[A-Za-z0-9]{22}$`) i kodować je w URL
+  - Akceptowane są poprawne ID, URI `spotify:playlist:` oraz linki `open.spotify.com`; ID jest kodowane przed wywołaniem API.
 - [ ] `setMaxLength` w opcjach tekstowych (nazwa radia ok. 100, `query` i `url` ok. 500)
 - [x] Serializować ogłoszenia „Teraz gra" per serwer (bez duplikatów) – zrobione w UI-1
 - [ ] `/lyrics`: czyścić tytuł i autora (Official Video, „- Topic", VEVO), zapasowe `/api/search`, usuwać znaczniki czasu z wersji „synced"

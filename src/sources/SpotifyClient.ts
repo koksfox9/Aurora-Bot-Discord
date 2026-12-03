@@ -44,6 +44,8 @@ interface SpotifyPlaylist {
   tracks?: { total: number };
 }
 
+const SPOTIFY_PLAYLIST_ID_PATTERN = /^[A-Za-z0-9]{22}$/;
+
 export class SpotifyClient {
   private static readonly OAUTH_STATE_TTL_MS = 10 * 60 * 1000;
   private static readonly OAUTH_STATE_CLEANUP_INTERVAL_MS = 60 * 1000;
@@ -125,11 +127,12 @@ export class SpotifyClient {
   }
 
   async playlistTracks(input: string, requestedBy?: string, discordUserId?: string, limit = 100): Promise<Track[]> {
-    const playlistId = this.extractPlaylistId(input);
+    const playlistId = extractSpotifyPlaylistId(input);
     const token = discordUserId ? await this.getUserAccessToken(discordUserId) : await this.getAppAccessToken();
     const tracks: Track[] = [];
     const market = discordUserId ? "&market=from_token" : "";
-    let next: string | null = `https://api.spotify.com/v1/playlists/${playlistId}/items?limit=50${market}`;
+    let next: string | null =
+      `https://api.spotify.com/v1/playlists/${encodeURIComponent(playlistId)}/items?limit=50${market}`;
 
     while (next && tracks.length < limit) {
       const page: SpotifyPaging<SpotifyPlaylistItem> = await this.get<SpotifyPaging<SpotifyPlaylistItem>>(next, token);
@@ -239,16 +242,6 @@ export class SpotifyClient {
     return (await response.json()) as T;
   }
 
-  private extractPlaylistId(input: string) {
-    if (/^[A-Za-z0-9]{10,}$/.test(input)) return input;
-    if (input.startsWith("spotify:playlist:")) return input.split(":")[2];
-    const url = new URL(input);
-    const parts = url.pathname.split("/").filter(Boolean);
-    const index = parts.indexOf("playlist");
-    if (index === -1 || !parts[index + 1]) throw new Error("Spotify playlist URL is invalid");
-    return parts[index + 1];
-  }
-
   private assertConfigured() {
     if (!this.isConfigured()) {
       throw new Error(
@@ -281,4 +274,28 @@ export class SpotifyClient {
   private async save() {
     await writeJsonFileAtomic(this.config.data.tokenFile, this.userTokens);
   }
+}
+
+export function extractSpotifyPlaylistId(input: string) {
+  const value = input.trim();
+  if (SPOTIFY_PLAYLIST_ID_PATTERN.test(value)) return value;
+
+  const uri = /^spotify:playlist:([^:]+)$/i.exec(value);
+  if (uri && SPOTIFY_PLAYLIST_ID_PATTERN.test(uri[1])) return uri[1];
+
+  let url: URL;
+  try {
+    url = new URL(value);
+  } catch {
+    throw new Error("Spotify playlist URL is invalid");
+  }
+  if (url.hostname.toLowerCase() !== "open.spotify.com") throw new Error("Spotify playlist URL is invalid");
+
+  const parts = url.pathname.split("/").filter(Boolean);
+  const index = parts.indexOf("playlist");
+  const playlistId = index === -1 ? undefined : parts[index + 1];
+  if (!playlistId || !SPOTIFY_PLAYLIST_ID_PATTERN.test(playlistId)) {
+    throw new Error("Spotify playlist URL is invalid");
+  }
+  return playlistId;
 }
