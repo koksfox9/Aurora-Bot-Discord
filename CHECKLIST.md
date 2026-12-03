@@ -55,7 +55,8 @@ P1 → P2 → P3 → P4 + P5 → P6 → P7 → P8 → P10–P12 → P9 (po teśc
 
 - [x] Po nieudanym pierwszym `/play` zaplanować rozłączenie bezczynnego bota (`scheduleIdleDisconnect`)
   - Po błędzie wyszukiwania bot planuje rozłączenie tylko, gdy sesja nie ma bieżącego utworu ani kolejki.
-- [ ] `connect()`: ustawiać `voiceChannel` i `textChannelId` dopiero po sprawdzeniu uprawnień
+- [x] `connect()`: ustawiać `voiceChannel` i `textChannelId` dopiero po sprawdzeniu uprawnień
+  - Zrealizowane wcześniej w `6cda6f1`: kanał głosowy i kanał ogłoszeń są walidowane przed zapisaniem stanu sesji.
 - [ ] Walidować ID playlisty Spotify (`^[A-Za-z0-9]{22}$`) i kodować je w URL
 - [ ] `setMaxLength` w opcjach tekstowych (nazwa radia ok. 100, `query` i `url` ok. 500)
 - [x] Serializować ogłoszenia „Teraz gra" per serwer (bez duplikatów) – zrobione w UI-1
