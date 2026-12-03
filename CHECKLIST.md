@@ -53,7 +53,8 @@ P1 → P2 → P3 → P4 + P5 → P6 → P7 → P8 → P10–P12 → P9 (po teśc
 
 ### Priorytet 3 – drobne poprawki
 
-- [ ] Po nieudanym pierwszym `/play` zaplanować rozłączenie bezczynnego bota (`scheduleIdleDisconnect`)
+- [x] Po nieudanym pierwszym `/play` zaplanować rozłączenie bezczynnego bota (`scheduleIdleDisconnect`)
+  - Po błędzie wyszukiwania bot planuje rozłączenie tylko, gdy sesja nie ma bieżącego utworu ani kolejki.
 - [ ] `connect()`: ustawiać `voiceChannel` i `textChannelId` dopiero po sprawdzeniu uprawnień
 - [ ] Walidować ID playlisty Spotify (`^[A-Za-z0-9]{22}$`) i kodować je w URL
 - [ ] `setMaxLength` w opcjach tekstowych (nazwa radia ok. 100, `query` i `url` ok. 500)

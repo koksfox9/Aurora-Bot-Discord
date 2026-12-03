@@ -454,6 +454,12 @@ export class GuildAudioSession extends EventEmitter {
     return true;
   }
 
+  scheduleIdleDisconnectIfIdle() {
+    const player = this.player ?? this.kazagumo.getPlayer(this.guildId);
+    if (!player || player.playing || player.queue.current || player.queue.size > 0) return;
+    this.scheduleIdleDisconnect();
+  }
+
   pause() {
     if (!this.player?.queue.current || this.player.paused) return false;
     this.player.pause(true);

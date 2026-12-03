@@ -38,11 +38,12 @@ export async function handleMediaCommand(
         assertCanControlPlayback(interaction, djRoleId);
         const voice = await requireVoiceChannel(interaction);
         await players.connect(voice, interaction.channelId);
-        const result = await session.enqueueQuery(
-          normalizeYouTubeVideoUrl(query),
-          requester,
-          players.queueLimit(guildId, requester.id)
-        );
+        const result = await session
+          .enqueueQuery(normalizeYouTubeVideoUrl(query), requester, players.queueLimit(guildId, requester.id))
+          .catch((error: unknown) => {
+            session.scheduleIdleDisconnectIfIdle();
+            throw error;
+          });
         const titles = result.tracks
           .slice(0, 3)
           .map((track) => `**${escapeAndTruncate(track.title, 80)}**`)
