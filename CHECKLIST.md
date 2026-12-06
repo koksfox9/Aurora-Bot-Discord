@@ -59,7 +59,8 @@ P1 → P2 → P3 → P4 + P5 → P6 → P7 → P8 → P10–P12 → P9 (po teśc
   - Zrealizowane wcześniej w `6cda6f1`: kanał głosowy i kanał ogłoszeń są walidowane przed zapisaniem stanu sesji.
 - [x] Walidować ID playlisty Spotify (`^[A-Za-z0-9]{22}$`) i kodować je w URL
   - Akceptowane są poprawne ID, URI `spotify:playlist:` oraz linki `open.spotify.com`; ID jest kodowane przed wywołaniem API.
-- [ ] `setMaxLength` w opcjach tekstowych (nazwa radia ok. 100, `query` i `url` ok. 500)
+- [x] `setMaxLength` w opcjach tekstowych (nazwa radia ok. 100, `query` i `url` ok. 500)
+  - Pole nazwy radia ma limit 100 znaków, a wejścia wyszukiwania, playlist i URL-i 500 znaków.
 - [x] Serializować ogłoszenia „Teraz gra" per serwer (bez duplikatów) – zrobione w UI-1
 - [ ] `/lyrics`: czyścić tytuł i autora (Official Video, „- Topic", VEVO), zapasowe `/api/search`, usuwać znaczniki czasu z wersji „synced"
 - [ ] `setContexts(Guild)` dla komend (bez działania w DM)

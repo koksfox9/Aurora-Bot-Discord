@@ -46,18 +46,30 @@ export const slashCommandBuilders = [
     .setName("play")
     .setDescription(t("command.play"))
     .addStringOption((option) =>
-      option.setName("query").setDescription(t("option.queryLink")).setRequired(true).setAutocomplete(true)
+      option
+        .setName("query")
+        .setDescription(t("option.queryLink"))
+        .setRequired(true)
+        .setAutocomplete(true)
+        .setMaxLength(500)
     ),
   new SlashCommandBuilder()
     .setName("search")
     .setDescription(t("command.search"))
     .addStringOption((option) =>
-      option.setName("query").setDescription(t("option.queryName")).setRequired(true).setAutocomplete(true)
+      option
+        .setName("query")
+        .setDescription(t("option.queryName"))
+        .setRequired(true)
+        .setAutocomplete(true)
+        .setMaxLength(500)
     ),
   new SlashCommandBuilder()
     .setName("playlist")
     .setDescription(t("command.playlist"))
-    .addStringOption((option) => option.setName("url").setDescription(t("option.playlistLink")).setRequired(true))
+    .addStringOption((option) =>
+      option.setName("url").setDescription(t("option.playlistLink")).setRequired(true).setMaxLength(500)
+    )
     .addIntegerOption((option) =>
       option.setName("limit").setDescription(t("option.trackLimit")).setMinValue(1).setMaxValue(300)
     ),
@@ -66,15 +78,21 @@ export const slashCommandBuilders = [
   new SlashCommandBuilder()
     .setName("spotify-playlist")
     .setDescription(t("command.spotifyPlaylist"))
-    .addStringOption((option) => option.setName("value").setDescription(t("option.spotifyPlaylist")).setRequired(true))
+    .addStringOption((option) =>
+      option.setName("value").setDescription(t("option.spotifyPlaylist")).setRequired(true).setMaxLength(500)
+    )
     .addIntegerOption((option) =>
       option.setName("limit").setDescription(t("option.trackLimit")).setMinValue(1).setMaxValue(300)
     ),
   new SlashCommandBuilder()
     .setName("radio")
     .setDescription(t("command.radio"))
-    .addStringOption((option) => option.setName("url").setDescription(t("option.streamUrl")).setRequired(true))
-    .addStringOption((option) => option.setName("name").setDescription(t("option.radioName")).setRequired(false)),
+    .addStringOption((option) =>
+      option.setName("url").setDescription(t("option.streamUrl")).setRequired(true).setMaxLength(500)
+    )
+    .addStringOption((option) =>
+      option.setName("name").setDescription(t("option.radioName")).setRequired(false).setMaxLength(100)
+    ),
   new SlashCommandBuilder()
     .setName("queue")
     .setDescription(t("command.queue"))
