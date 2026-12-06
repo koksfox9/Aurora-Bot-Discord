@@ -64,7 +64,8 @@ P1 → P2 → P3 → P4 + P5 → P6 → P7 → P8 → P10–P12 → P9 (po teśc
 - [x] Serializować ogłoszenia „Teraz gra" per serwer (bez duplikatów) – zrobione w UI-1
 - [x] `/lyrics`: czyścić tytuł i autora (Official Video, „- Topic", VEVO), zapasowe `/api/search`, usuwać znaczniki czasu z wersji „synced"
   - Najpierw używany jest dokładny lookup LRCLIB, a po braku wyniku wyszukiwanie `/api/search` z wyborem najlepszego dopasowania.
-- [ ] `setContexts(Guild)` dla komend (bez działania w DM)
+- [x] `setContexts(Guild)` dla komend (bez działania w DM)
+  - Każda rejestrowana komenda ma kontekst wyłącznie serwerowy (`Guild`).
 - [ ] Zdeduplikować odświeżanie tokenu Spotify
 - [ ] Czyścić zapisany stan dla niedostępnych kanałów; `restoreSavedPlayback` nie powinno blokować `/play` do końca przywracania
 

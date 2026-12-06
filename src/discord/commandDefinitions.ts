@@ -1,4 +1,4 @@
-import { ChannelType, PermissionFlagsBits, SlashCommandBuilder } from "discord.js";
+import { ChannelType, InteractionContextType, PermissionFlagsBits, SlashCommandBuilder } from "discord.js";
 import { t } from "../i18n/index.js";
 
 export const slashCommandBuilders = [
@@ -201,4 +201,6 @@ export const slashCommandBuilders = [
     .addBooleanOption((option) => option.setName("enabled").setDescription(t("option.mode24h")).setRequired(true))
 ];
 
-export const slashCommands = slashCommandBuilders.map((builder) => builder.toJSON());
+export const slashCommands = slashCommandBuilders.map((builder) =>
+  builder.setContexts(InteractionContextType.Guild).toJSON()
+);
