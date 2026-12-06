@@ -62,7 +62,8 @@ P1 → P2 → P3 → P4 + P5 → P6 → P7 → P8 → P10–P12 → P9 (po teśc
 - [x] `setMaxLength` w opcjach tekstowych (nazwa radia ok. 100, `query` i `url` ok. 500)
   - Pole nazwy radia ma limit 100 znaków, a wejścia wyszukiwania, playlist i URL-i 500 znaków.
 - [x] Serializować ogłoszenia „Teraz gra" per serwer (bez duplikatów) – zrobione w UI-1
-- [ ] `/lyrics`: czyścić tytuł i autora (Official Video, „- Topic", VEVO), zapasowe `/api/search`, usuwać znaczniki czasu z wersji „synced"
+- [x] `/lyrics`: czyścić tytuł i autora (Official Video, „- Topic", VEVO), zapasowe `/api/search`, usuwać znaczniki czasu z wersji „synced"
+  - Najpierw używany jest dokładny lookup LRCLIB, a po braku wyniku wyszukiwanie `/api/search` z wyborem najlepszego dopasowania.
 - [ ] `setContexts(Guild)` dla komend (bez działania w DM)
 - [ ] Zdeduplikować odświeżanie tokenu Spotify
 - [ ] Czyścić zapisany stan dla niedostępnych kanałów; `restoreSavedPlayback` nie powinno blokować `/play` do końca przywracania
