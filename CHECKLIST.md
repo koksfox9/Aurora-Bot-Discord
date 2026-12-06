@@ -68,7 +68,8 @@ P1 → P2 → P3 → P4 + P5 → P6 → P7 → P8 → P10–P12 → P9 (po teśc
   - Każda rejestrowana komenda ma kontekst wyłącznie serwerowy (`Guild`).
 - [x] Zdeduplikować odświeżanie tokenu Spotify
   - Jednoczesne żądania współdzielą jedno odświeżenie tokenu użytkownika lub aplikacji zamiast wykonywać wiele zapytań OAuth.
-- [ ] Czyścić zapisany stan dla niedostępnych kanałów; `restoreSavedPlayback` nie powinno blokować `/play` do końca przywracania
+- [x] Czyścić zapisany stan dla niedostępnych kanałów; `restoreSavedPlayback` nie powinno blokować `/play` do końca przywracania
+  - Usuwane są wpisy dla niedostępnych serwerów i kanałów; nowe żądania są kolejkowane tylko w obrębie własnego serwera.
 
 ### Wygląd (UI)
 

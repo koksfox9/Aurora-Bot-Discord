@@ -243,7 +243,6 @@ export class PlayerManager extends EventEmitter {
   }
 
   async runMediaRequest<T>(guildId: string, task: () => Promise<T>) {
-    if (this.restoreTask && this.restoringPlaybackState) await this.restoreTask;
     if (this.shuttingDown) throw new Error("Bot jest wyłączany. Spróbuj ponownie za chwilę.");
     return this.enqueueMediaRequest(guildId, task);
   }
@@ -345,6 +344,12 @@ export class PlayerManager extends EventEmitter {
       for (const [guildId, state] of Object.entries(saved.guilds)) {
         if (!state || typeof state.voiceChannelId !== "string" || !Array.isArray(state.queue) || !state.settings) {
           logger.warn("Skipping invalid saved playback state", { guildId });
+          delete this.persistedGuilds[guildId];
+          continue;
+        }
+        if (!this.client.guilds.cache.has(guildId)) {
+          logger.warn("Skipping saved playback because the guild is unavailable", { guildId });
+          delete this.persistedGuilds[guildId];
           continue;
         }
         try {
@@ -354,6 +359,7 @@ export class PlayerManager extends EventEmitter {
               guildId,
               channelId: state.voiceChannelId
             });
+            delete this.persistedGuilds[guildId];
             continue;
           }
           const session = this.getOrCreate(guildId);
@@ -367,6 +373,7 @@ export class PlayerManager extends EventEmitter {
             hasRadio: Boolean(state.radio)
           });
         } catch (error) {
+          if (isUnknownDiscordChannel(error)) delete this.persistedGuilds[guildId];
           logger.warn("Could not restore saved playback for guild", {
             guildId,
             error: error instanceof Error ? error.message : String(error)
@@ -525,4 +532,8 @@ export class PlayerManager extends EventEmitter {
       session?.onPlayerFailure(message, undefined, true);
     });
   }
+}
+
+function isUnknownDiscordChannel(error: unknown) {
+  return Boolean(error && typeof error === "object" && "code" in error && error.code === 10_003);
 }
