@@ -66,7 +66,8 @@ P1 → P2 → P3 → P4 + P5 → P6 → P7 → P8 → P10–P12 → P9 (po teśc
   - Najpierw używany jest dokładny lookup LRCLIB, a po braku wyniku wyszukiwanie `/api/search` z wyborem najlepszego dopasowania.
 - [x] `setContexts(Guild)` dla komend (bez działania w DM)
   - Każda rejestrowana komenda ma kontekst wyłącznie serwerowy (`Guild`).
-- [ ] Zdeduplikować odświeżanie tokenu Spotify
+- [x] Zdeduplikować odświeżanie tokenu Spotify
+  - Jednoczesne żądania współdzielą jedno odświeżenie tokenu użytkownika lub aplikacji zamiast wykonywać wiele zapytań OAuth.
 - [ ] Czyścić zapisany stan dla niedostępnych kanałów; `restoreSavedPlayback` nie powinno blokować `/play` do końca przywracania
 
 ### Wygląd (UI)

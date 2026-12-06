@@ -50,7 +50,9 @@ export class SpotifyClient {
   private static readonly OAUTH_STATE_TTL_MS = 10 * 60 * 1000;
   private static readonly OAUTH_STATE_CLEANUP_INTERVAL_MS = 60 * 1000;
   private appToken?: SpotifyToken;
+  private appTokenRequest?: Promise<string>;
   private userTokens: SpotifyTokenFile = { users: {} };
+  private readonly userTokenRefreshes = new Map<string, Promise<string>>();
   private initialized = false;
   private readonly oauthStates = new Map<string, { discordUserId: string; expiresAt: number }>();
 
@@ -179,11 +181,25 @@ export class SpotifyClient {
     const token = this.userTokens.users[discordUserId];
     if (!token) throw new Error("Spotify is not connected for this Discord user. Use /spotify-login first.");
     if (token.expiresAt > Date.now()) return token.accessToken;
-    if (!token.refreshToken) throw new Error("Spotify token expired and no refresh token is available.");
+    const refreshToken = token.refreshToken;
+    if (!refreshToken) throw new Error("Spotify token expired and no refresh token is available.");
 
+    const existingRefresh = this.userTokenRefreshes.get(discordUserId);
+    if (existingRefresh) return existingRefresh;
+
+    const refresh = this.refreshUserAccessToken(token, refreshToken);
+    this.userTokenRefreshes.set(discordUserId, refresh);
+    try {
+      return await refresh;
+    } finally {
+      if (this.userTokenRefreshes.get(discordUserId) === refresh) this.userTokenRefreshes.delete(discordUserId);
+    }
+  }
+
+  private async refreshUserAccessToken(token: SpotifyToken, refreshToken: string) {
     const body = new URLSearchParams({
       grant_type: "refresh_token",
-      refresh_token: token.refreshToken
+      refresh_token: refreshToken
     });
 
     const json = await this.tokenRequest(body);
@@ -198,6 +214,17 @@ export class SpotifyClient {
     this.assertConfigured();
     if (this.appToken && this.appToken.expiresAt > Date.now()) return this.appToken.accessToken;
 
+    if (this.appTokenRequest) return this.appTokenRequest;
+    const request = this.requestAppAccessToken();
+    this.appTokenRequest = request;
+    try {
+      return await request;
+    } finally {
+      if (this.appTokenRequest === request) this.appTokenRequest = undefined;
+    }
+  }
+
+  private async requestAppAccessToken() {
     const body = new URLSearchParams({ grant_type: "client_credentials" });
     const json = await this.tokenRequest(body);
     this.appToken = {
